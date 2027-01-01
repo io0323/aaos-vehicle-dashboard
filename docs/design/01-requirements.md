@@ -146,13 +146,6 @@ flowchart TD
     car --> vehicle
 ```
 
-プレゼンテーション層 :feature:\* · Composeの画面、ViewModel、表示用の状態\
-ドメイン層 :domain（純Kotlin） · UseCase、ドメインモデル、Repositoryのインターフェース\
-データ層 :data:car · 実際の車両データを取得 · android.carの利用はここだけ\
-データ層 :data:fake · デモのシナリオを再生 · 異常値も再現\
-データ層 :data:local · 走行記録と設定を保存 · Room、DataStore\
-CarService → VHAL（車両側）
-
 - `:app` が全モジュールを組み立てる。依存性注入にはHiltを使う。
 - ビルドは `car`（実車用）と `demo`（デモ用）の2種類に分ける。`demo` は通常のタブレット用エミュレータでも動く。
 - `:domain` はAndroidのクラスを参照しない。違反はビルドまたはCIで検出する。
