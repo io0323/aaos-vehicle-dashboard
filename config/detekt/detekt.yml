@@ -1,0 +1,8 @@
+config:
+  validation: true
+  warningsAsErrors: true
+
+naming:
+  FunctionNaming:
+    # Composeの画面部品は大文字で始める
+    ignoreAnnotated: ['Composable']
