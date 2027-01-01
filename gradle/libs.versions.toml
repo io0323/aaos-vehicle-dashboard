@@ -6,6 +6,9 @@ ksp = "2.3.16"
 hilt = "2.61"
 compose-bom = "2026.12.00"
 activity = "1.13.1"
+coroutines = "1.11.0"
+javax-inject = "1"
+junit = "4.13.2"
 detekt = "1.23.8"
 ktlint = "1.8.0"
 ktlint-gradle = "15.0.1"
@@ -23,6 +26,10 @@ androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = 
 androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
+javax-inject = { module = "javax.inject:javax.inject", version.ref = "javax-inject" }
+junit = { module = "junit:junit", version.ref = "junit" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 
 # build-logicが使うGradleプラグイン
 gradlePlugin-android = { module = "com.android.tools.build:gradle", version.ref = "agp" }
