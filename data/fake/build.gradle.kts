@@ -1,5 +1,6 @@
 plugins {
     id("dashboard.android-library")
+    id("dashboard.hilt")
 }
 
 android {
@@ -8,4 +9,6 @@ android {
 
 dependencies {
     implementation(project(":domain"))
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 }
