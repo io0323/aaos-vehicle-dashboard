@@ -1,0 +1,35 @@
+[versions]
+# agp、kotlin、hilt、Gradleは対応範囲がつながっているため、一緒に上げる。理由はdocs/open-questions.mdのOQ-6
+agp = "9.3.3"
+kotlin = "2.4.21"
+ksp = "2.3.16"
+hilt = "2.61"
+compose-bom = "2026.12.00"
+activity = "1.13.1"
+detekt = "1.23.8"
+ktlint = "1.8.0"
+ktlint-gradle = "15.0.1"
+kover = "0.9.11"
+
+android-minSdk = "33"
+android-compileSdk = "37"
+android-compileSdkMinor = "1"
+android-targetSdk = "37"
+
+[libraries]
+androidx-activity = { module = "androidx.activity:activity", version.ref = "activity" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
+
+# build-logicが使うGradleプラグイン
+gradlePlugin-android = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+gradlePlugin-compose = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
+gradlePlugin-detekt = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+gradlePlugin-hilt = { module = "com.google.dagger:hilt-android-gradle-plugin", version.ref = "hilt" }
+gradlePlugin-kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+gradlePlugin-kover = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", version.ref = "kover" }
+gradlePlugin-ksp = { module = "com.google.devtools.ksp:symbol-processing-gradle-plugin", version.ref = "ksp" }
+gradlePlugin-ktlint = { module = "org.jlleitschuh.gradle:ktlint-gradle", version.ref = "ktlint-gradle" }

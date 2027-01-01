@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- adbから開けるように公開する。debugのソースなので、リリース版には入らない -->
+        <activity
+            android:name=".probe.PropertyProbeActivity"
+            android:exported="true"
+            android:label="@string/probe_title"
+            android:launchMode="singleTop" />
+    </application>
+
+</manifest>

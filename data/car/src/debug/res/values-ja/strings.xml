@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="probe_title">プロパティの確認</string>
+    <string name="probe_reload">再読み込み</string>
+    <string name="probe_connecting">CarServiceに接続しています</string>
+    <string name="probe_disconnected">CarServiceとの接続が切れました</string>
+    <string name="probe_reading">読み取り中</string>
+</resources>

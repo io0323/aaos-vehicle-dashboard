@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: carとdemoのデバッグ版とリリース版をビルド
+        run: ./gradlew assembleCarDebug assembleCarRelease assembleDemoDebug assembleDemoRelease
+      - name: INTERNET権限がないことを検査
+        run: ./gradlew :app:verifyNoInternetPermission
+      - name: android.carの利用が:data:carだけであることを検査
+        run: ./gradlew :verifyCarApiBoundary
+      - name: 静的解析と単体テスト
+        run: ./gradlew check
+      - name: ドメイン層のカバレッジを検査
+        run: ./gradlew :domain:koverVerify
+      - name: 失敗時のレポートを保存
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: '**/build/reports/'
