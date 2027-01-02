@@ -24,5 +24,7 @@
     <string name="detail_permission_granted">Allowed</string>
     <string name="detail_permission_denied">Not allowed</string>
     <string name="detail_permission_unknown">Unknown</string>
+    <string name="detail_permission_allow">Allow: %1$s</string>
+    <string name="detail_permission_open_settings">Open system settings: %1$s</string>
     <string name="detail_settings_version">App version</string>
 </resources>

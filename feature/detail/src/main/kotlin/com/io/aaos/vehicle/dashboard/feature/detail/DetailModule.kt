@@ -22,4 +22,9 @@ internal object DetailModule {
         .getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0))
         .versionName
         .orEmpty()
+
+    @Provides
+    fun providePermissionChecker(@ApplicationContext context: Context): PermissionChecker = PermissionChecker {
+        context.checkSelfPermission(it.id) == PackageManager.PERMISSION_GRANTED
+    }
 }

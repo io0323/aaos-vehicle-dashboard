@@ -100,6 +100,12 @@ class DetailScreenshotTest {
             batteryPermission = PermissionState.Unknown
         )
 
+    private val settingsNotAllowed =
+        settings.copy(
+            speedPermission = PermissionState.Requestable,
+            batteryPermission = PermissionState.Blocked
+        )
+
     @Test
     fun `T-13 電池 充電中 横 夜 日本語`() =
         capture("battery_charging_landscape_night_ja", LANDSCAPE_NIGHT_JA) { BatteryScreen(charging, demoFrame) }
@@ -136,19 +142,31 @@ class DetailScreenshotTest {
 
     @Test
     fun `T-13 設定 横 夜 日本語`() =
-        capture("settings_landscape_night_ja", LANDSCAPE_NIGHT_JA) { SettingsScreen(settings, demoFrame) }
+        capture("settings_landscape_night_ja", LANDSCAPE_NIGHT_JA) { SettingsScreen(settings, demoFrame, onEvent = {}) }
 
     @Test
     fun `T-13 設定 縦 夜 英語`() =
-        capture("settings_portrait_night_en", PORTRAIT_NIGHT_EN) { SettingsScreen(settings, demoFrame) }
+        capture("settings_portrait_night_en", PORTRAIT_NIGHT_EN) { SettingsScreen(settings, demoFrame, onEvent = {}) }
 
     @Test
-    fun `T-13 設定 権限が不明 横 昼 英語`() =
-        capture("settings_unknown_landscape_day_en", LANDSCAPE_DAY_EN) { SettingsScreen(settingsUnknown, carFrame) }
+    fun `T-13 設定 権限が不明 横 昼 英語`() = capture("settings_unknown_landscape_day_en", LANDSCAPE_DAY_EN) {
+        SettingsScreen(settingsUnknown, carFrame, onEvent = {})
+    }
 
     @Test
-    fun `T-13 設定 権限が不明 縦 昼 日本語`() =
-        capture("settings_unknown_portrait_day_ja", PORTRAIT_DAY_JA) { SettingsScreen(settingsUnknown, carFrame) }
+    fun `T-13 設定 権限が不明 縦 昼 日本語`() = capture("settings_unknown_portrait_day_ja", PORTRAIT_DAY_JA) {
+        SettingsScreen(settingsUnknown, carFrame, onEvent = {})
+    }
+
+    @Test
+    fun `T-13 設定 許可のボタン 横 昼 英語`() = capture("settings_allow_landscape_day_en", LANDSCAPE_DAY_EN) {
+        SettingsScreen(settingsNotAllowed, carFrame, onEvent = {})
+    }
+
+    @Test
+    fun `T-13 設定 許可のボタン 狭い画面`() = capture("settings_allow_compact_night_ja", COMPACT_NIGHT_JA) {
+        SettingsScreen(settingsNotAllowed, carFrame, onEvent = {})
+    }
 
     /** 項目名と値が最も長く、並べられない幅。 */
     @Test

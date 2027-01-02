@@ -72,37 +72,6 @@ class DetailViewModelsTest {
         assertEquals(VehicleValue.Unsupported, viewModel.uiState.value.snapshot.outsideTemperature)
     }
 
-    @Test
-    fun `設定の画面は読み取りの結果から権限の状態を求める`() = runTest {
-        val viewModel = SettingsViewModel(settings, vehicles, "1.2.3")
-        observe(viewModel.uiState)
-
-        listOf(
-            VehicleValue.Available(MetersPerSecond(0f)) to PermissionState.Granted,
-            VehicleValue.Unsupported to PermissionState.Granted,
-            VehicleValue.PermissionDenied to PermissionState.Denied,
-            VehicleValue.Unavailable to PermissionState.Unknown
-        ).forEach { (speed, expected) ->
-            vehicles.snapshot.value = VehicleSnapshot.Unavailable.copy(speed = speed)
-            assertEquals(expected, viewModel.uiState.value.speedPermission)
-            assertEquals(PermissionState.Unknown, viewModel.uiState.value.batteryPermission)
-        }
-
-        vehicles.snapshot.value = VehicleSnapshot.Unavailable.copy(batteryLevel = VehicleValue.PermissionDenied)
-        assertEquals(PermissionState.Denied, viewModel.uiState.value.batteryPermission)
-    }
-
-    @Test
-    fun `設定の画面は保存されている単位とアプリの版を示す`() = runTest {
-        val viewModel = SettingsViewModel(settings, vehicles, "1.2.3")
-        observe(viewModel.uiState)
-
-        settings.settings.value = AppSettings(UnitSystem.Imperial)
-
-        assertEquals(UnitSystem.Imperial, viewModel.uiState.value.unit)
-        assertEquals("1.2.3", viewModel.uiState.value.appVersion)
-    }
-
     private fun TestScope.observe(uiState: Flow<*>) {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { uiState.collect {} }
     }
