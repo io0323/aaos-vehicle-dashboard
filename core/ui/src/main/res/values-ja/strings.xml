@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="value_none_description">値がありません</string>
+    <string name="value_permission_denied">権限がありません</string>
+    <string name="value_unsupported">この車両は未対応です</string>
+    <string name="value_unavailable">取得できません</string>
+    <string name="item_speed">車速</string>
+    <string name="item_gear">ギア</string>
+    <string name="item_battery">電池残量</string>
+    <string name="item_range">航続可能距離</string>
+    <string name="item_outside_temperature">外気温</string>
+    <string name="item_parking_brake">パーキングブレーキ</string>
+    <string name="item_charging">充電状態</string>
+    <string name="charging_active">充電中</string>
+    <string name="charging_connected">ケーブル接続中</string>
+    <string name="charging_disconnected">未接続</string>
+    <string name="demo_badge">デモ</string>
+</resources>

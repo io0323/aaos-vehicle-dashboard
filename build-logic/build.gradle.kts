@@ -11,4 +11,5 @@ dependencies {
     implementation(libs.gradlePlugin.kover)
     implementation(libs.gradlePlugin.ksp)
     implementation(libs.gradlePlugin.ktlint)
+    implementation(libs.gradlePlugin.roborazzi)
 }

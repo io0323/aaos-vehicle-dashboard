@@ -1,6 +1,7 @@
 package com.io.aaos.vehicle.dashboard.data.fake
 
 import com.io.aaos.vehicle.dashboard.domain.model.Celsius
+import com.io.aaos.vehicle.dashboard.domain.model.DemoScene
 import com.io.aaos.vehicle.dashboard.domain.model.DrivingRestriction
 import com.io.aaos.vehicle.dashboard.domain.model.DrivingRestriction.Restricted
 import com.io.aaos.vehicle.dashboard.domain.model.DrivingRestriction.Unrestricted
@@ -20,13 +21,16 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
-/** 1周の中の4つの場面と、その始まり。 */
-internal enum class DemoScene(val start: Duration) {
-    Launch(0.seconds),
-    Cruise(30.seconds),
-    Charge(120.seconds),
-    Fault(180.seconds)
-}
+/** 1周の中での、場面の始まり。 */
+@Suppress("MagicNumber")
+internal val DemoScene.start: Duration
+    get() =
+        when (this) {
+            DemoScene.Launch -> 0.seconds
+            DemoScene.Cruise -> 30.seconds
+            DemoScene.Charge -> 120.seconds
+            DemoScene.Fault -> 180.seconds
+        }
 
 internal data class DemoFrame(val snapshot: VehicleSnapshot, val restriction: DrivingRestriction)
 

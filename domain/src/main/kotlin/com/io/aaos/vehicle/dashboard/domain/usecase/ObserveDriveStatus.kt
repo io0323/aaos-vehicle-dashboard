@@ -38,10 +38,10 @@ class ObserveDriveStatus @Inject constructor(
         parkingBrakeOn = snapshot.parkingBrakeOn,
         charging = snapshot.charging()
     )
+}
 
-    /** ケーブルの状態は電力がなくても分かるため、電力の失敗を全体の失敗にしない。 */
-    private fun VehicleSnapshot.charging(): VehicleValue<ChargingState> {
-        val rate: Milliwatts? = (chargeRate as? VehicleValue.Available)?.value?.takeIf { it.value.isFinite() }
-        return chargePortConnected.mapValue { chargingState(it, rate) }
-    }
+/** ケーブルの状態は電力がなくても分かるため、電力の失敗を全体の失敗にしない。 */
+internal fun VehicleSnapshot.charging(): VehicleValue<ChargingState> {
+    val rate: Milliwatts? = (chargeRate as? VehicleValue.Available)?.value?.takeIf { it.value.isFinite() }
+    return chargePortConnected.mapValue { chargingState(it, rate) }
 }
