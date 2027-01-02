@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detail_back">戻る</string>
+    <string name="detail_battery_title">電池と充電</string>
+    <string name="detail_battery_energy">残量（kWh）</string>
+    <string name="detail_battery_capacity">電池容量</string>
+    <string name="detail_charging_power">充電電力</string>
+    <string name="detail_vehicle_info_title">車両情報</string>
+    <string name="detail_vehicle_make">メーカー</string>
+    <string name="detail_vehicle_model">車種</string>
+    <string name="detail_vehicle_model_year">年式</string>
+    <string name="detail_support_heading">項目ごとの対応状況</string>
+    <string name="detail_support_available">取得できています</string>
+    <string name="detail_item_charge_port">充電ケーブル</string>
+    <string name="detail_settings_title">設定</string>
+    <string name="detail_settings_unit">単位</string>
+    <string name="detail_settings_permission_speed">車速の権限</string>
+    <string name="detail_settings_permission_battery">電池の権限</string>
+    <string name="detail_permission_granted">許可されています</string>
+    <string name="detail_permission_denied">許可されていません</string>
+    <string name="detail_permission_unknown">確認できません</string>
+    <string name="detail_settings_version">アプリの版</string>
+</resources>

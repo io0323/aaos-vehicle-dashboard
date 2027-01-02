@@ -11,17 +11,9 @@ import kotlinx.coroutines.flow.stateIn
 
 internal class FakeRestrictionRepository @Inject constructor(player: DemoPlayer, @DemoScope scope: CoroutineScope) :
     DrivingRestrictionRepository {
-    // 受け取りを止めた後に古い「制限なし」が残らないよう、初期値の制限中へ戻す
+    // 画面に戻るたびに初期値の制限中へ戻り、詳細画面が閉じるのを防ぐ
     override val restriction: StateFlow<DrivingRestriction> =
         player.frames
             .map { it.restriction }
-            .stateIn(
-                scope,
-                SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS, replayExpirationMillis = 0),
-                DrivingRestriction.Restricted
-            )
-
-    private companion object {
-        const val STOP_TIMEOUT_MILLIS = 5_000L
-    }
+            .stateIn(scope, SharingStarted.Eagerly, DrivingRestriction.Restricted)
 }

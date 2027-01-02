@@ -1,6 +1,7 @@
 package com.io.aaos.vehicle.dashboard.data.fake
 
 import com.io.aaos.vehicle.dashboard.domain.model.AppSettings
+import com.io.aaos.vehicle.dashboard.domain.model.DemoScene
 import com.io.aaos.vehicle.dashboard.domain.model.DriveStatus
 import com.io.aaos.vehicle.dashboard.domain.model.DrivingRestriction
 import com.io.aaos.vehicle.dashboard.domain.model.UnitSystem
@@ -16,6 +17,7 @@ import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -139,22 +141,48 @@ class DemoPlayerTest {
     }
 
     @Test
-    fun `走行制限は受け取る前と受け取りをやめた後にRestrictedになる`() = runTest {
-        val player = DemoPlayer(testTimeSource)
-        val repository = FakeRestrictionRepository(player, backgroundScope)
+    fun `走行制限はRestrictedから始まり受け取る画面がなくても場面に合わせて変わる`() = runTest {
+        val repository = FakeRestrictionRepository(DemoPlayer(testTimeSource), backgroundScope)
         assertEquals(DrivingRestriction.Restricted, repository.restriction.value)
 
-        val collecting = backgroundScope.launch { repository.restriction.collect {} }
         runCurrent()
         assertEquals(DrivingRestriction.Unrestricted, repository.restriction.value)
         advance(6.seconds)
         assertEquals(DrivingRestriction.Restricted, repository.restriction.value)
         advance(114.seconds)
         assertEquals(DrivingRestriction.Unrestricted, repository.restriction.value)
+    }
 
-        collecting.cancel()
-        advance(5.seconds)
-        assertEquals(DrivingRestriction.Restricted, repository.restriction.value)
+    @Test
+    fun `画面から離れて5秒以上たって戻ってもUnrestrictedのままになる`() = runTest {
+        val player = DemoPlayer(testTimeSource)
+        player.select(DemoScene.Charge)
+        val repository = FakeRestrictionRepository(player, backgroundScope)
+        val leaving = backgroundScope.launch { repository.restriction.collect {} }
+        runCurrent()
+
+        leaving.cancel()
+        advance(10.seconds)
+        val received = mutableListOf<DrivingRestriction>()
+        backgroundScope.launch { repository.restriction.toList(received) }
+        advance(1.seconds)
+
+        assertEquals(listOf(DrivingRestriction.Unrestricted), received)
+    }
+
+    @Test
+    fun `一時停止しているかどうかを知らせる`() = runTest {
+        val player = DemoPlayer(testTimeSource)
+        val received = mutableListOf<Boolean>()
+        backgroundScope.launch { player.isPaused.toList(received) }
+        runCurrent()
+
+        player.pause()
+        runCurrent()
+        player.resume()
+        runCurrent()
+
+        assertEquals(listOf(false, true, false), received)
     }
 
     @Test

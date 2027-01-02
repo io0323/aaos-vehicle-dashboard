@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="drive_title">車両ダッシュボード</string>
+    <string name="drive_battery_warning">電池残量が少なくなっています</string>
+    <string name="drive_permission_guide">車速と電池の表示には許可が必要です</string>
+    <string name="drive_parking_brake_on">作動中</string>
+    <string name="drive_parking_brake_off">解除</string>
+    <string name="drive_charging_power">充電中 %1$.1f kW</string>
+    <string name="drive_menu_battery">電池と充電</string>
+    <string name="drive_menu_vehicle_info">車両情報</string>
+    <string name="drive_menu_settings">設定</string>
+    <string name="drive_demo_scene_launch">発進</string>
+    <string name="drive_demo_scene_cruise">走行</string>
+    <string name="drive_demo_scene_charge">充電</string>
+    <string name="drive_demo_scene_fault">異常</string>
+    <string name="drive_demo_pause">一時停止</string>
+    <string name="drive_demo_resume">再開</string>
 </resources>

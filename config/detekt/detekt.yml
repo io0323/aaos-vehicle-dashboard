@@ -6,3 +6,8 @@ naming:
   FunctionNaming:
     # Composeの画面部品は大文字で始める
     ignoreAnnotated: ['Composable']
+
+complexity:
+  LongParameterList:
+    # Composeの画面部品は、省略できる引数を並べる書き方が標準
+    ignoreDefaultParameters: true

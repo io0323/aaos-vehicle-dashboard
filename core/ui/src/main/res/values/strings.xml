@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="value_none" translatable="false">—</string>
+    <string name="value_none_description">No value</string>
+    <string name="value_permission_denied">Permission needed</string>
+    <string name="value_unsupported">Not supported</string>
+    <string name="value_unavailable">Unavailable</string>
+    <string name="unit_kilometers_per_hour" translatable="false">km/h</string>
+    <string name="unit_miles_per_hour" translatable="false">mph</string>
+    <string name="unit_kilometers" translatable="false">km</string>
+    <string name="unit_miles" translatable="false">mi</string>
+    <string name="unit_percent" translatable="false">%</string>
+    <string name="item_speed">Speed</string>
+    <string name="item_gear">Gear</string>
+    <string name="item_battery">Battery</string>
+    <string name="item_range">Range</string>
+    <string name="item_outside_temperature">Outside</string>
+    <string name="item_parking_brake">Parking brake</string>
+    <string name="item_charging">Charging status</string>
+    <string name="charging_active">Charging</string>
+    <string name="charging_connected">Plugged in</string>
+    <string name="charging_disconnected">Not plugged in</string>
+    <string name="demo_badge">Demo</string>
+</resources>

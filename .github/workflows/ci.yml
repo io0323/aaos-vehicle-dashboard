@@ -33,9 +33,13 @@ jobs:
         run: ./gradlew check
       - name: ドメイン層のカバレッジを検査
         run: ./gradlew :domain:koverVerify
+      - name: 画面の画像を基準と比較
+        run: ./gradlew verifyRoborazziDebug
       - name: 失敗時のレポートを保存
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: reports
-          path: '**/build/reports/'
+          path: |
+            **/build/reports/
+            **/build/outputs/roborazzi/

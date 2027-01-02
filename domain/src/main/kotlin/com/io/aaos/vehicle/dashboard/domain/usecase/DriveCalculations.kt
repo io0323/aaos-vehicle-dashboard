@@ -7,6 +7,7 @@ import com.io.aaos.vehicle.dashboard.domain.model.Milliwatts
 import com.io.aaos.vehicle.dashboard.domain.model.UnitSystem
 import com.io.aaos.vehicle.dashboard.domain.model.WattHours
 import kotlin.math.abs
+import kotlin.math.round
 import kotlin.math.roundToInt
 
 private const val KMH_PER_MPS = 3.6
@@ -14,6 +15,8 @@ private const val MPH_PER_MPS = 2.2369363
 private const val METERS_PER_KILOMETER = 1_000.0
 private const val METERS_PER_MILE = 1_609.344
 private const val MILLIWATTS_PER_KILOWATT = 1_000_000f
+private const val WATT_HOURS_PER_KILOWATT_HOUR = 1_000.0
+private const val TENTHS = 10.0
 private const val MAX_PERCENT = 100
 private const val WARNING_ON_PERCENT = 20
 private const val WARNING_OFF_PERCENT = 22
@@ -59,3 +62,16 @@ fun chargingState(connected: Boolean, rate: Milliwatts?): ChargingState = when {
     rate.value > 0f -> ChargingState.Charging(rate.value / MILLIWATTS_PER_KILOWATT)
     else -> ChargingState.Connected
 }
+
+/** 小数第1位に丸めたkWh。有限の値でなければnull。 */
+fun displayKilowattHours(energy: WattHours): Double? =
+    if (energy.value.isFinite()) roundToTenths(energy.value / WATT_HOURS_PER_KILOWATT_HOUR) else null
+
+/** 小数第1位に丸めたkW。放電や回生を充電と見せないよう、充電中でなければ0とする。 */
+fun displayChargingKilowatts(connected: Boolean, rate: Milliwatts): Double? {
+    if (!rate.value.isFinite()) return null
+    val state = chargingState(connected, rate)
+    return if (state is ChargingState.Charging) roundToTenths(state.kilowatts.toDouble()) else 0.0
+}
+
+private fun roundToTenths(value: Double): Double = round(value * TENTHS) / TENTHS

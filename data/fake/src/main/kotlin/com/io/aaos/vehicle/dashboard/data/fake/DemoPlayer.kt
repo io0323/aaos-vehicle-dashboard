@@ -1,6 +1,8 @@
 package com.io.aaos.vehicle.dashboard.data.fake
 
+import com.io.aaos.vehicle.dashboard.domain.model.DemoScene
 import com.io.aaos.vehicle.dashboard.domain.model.DrivingRestriction
+import com.io.aaos.vehicle.dashboard.domain.repository.DemoController
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
@@ -10,6 +12,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
 
@@ -18,7 +21,7 @@ import kotlinx.coroutines.flow.update
  *
  * 場面の選択と一時停止は、画面側の制御に不具合があっても走行中に効かないよう、ここでも制限を確かめる。
  */
-internal class DemoPlayer(private val timeSource: TimeSource) {
+internal class DemoPlayer(private val timeSource: TimeSource) : DemoController {
     private val playback = MutableStateFlow(playingFrom(DemoScene.Launch.start))
 
     val currentFrame: DemoFrame
@@ -35,12 +38,14 @@ internal class DemoPlayer(private val timeSource: TimeSource) {
                 }
             }.distinctUntilChanged()
 
+    override val isPaused: Flow<Boolean> = playback.map { it is Playback.Paused }.distinctUntilChanged()
+
     /** 停止中に選んでも再生を始める。制限中の場面で止まると、再開の操作ができなくなるため。 */
-    fun select(scene: DemoScene) = updateWhenUnrestricted { playingFrom(scene.start) }
+    override fun select(scene: DemoScene) = updateWhenUnrestricted { playingFrom(scene.start) }
 
-    fun pause() = updateWhenUnrestricted { Playback.Paused(it.position()) }
+    override fun pause() = updateWhenUnrestricted { Playback.Paused(it.position()) }
 
-    fun resume() = updateWhenUnrestricted { if (it is Playback.Paused) playingFrom(it.at) else it }
+    override fun resume() = updateWhenUnrestricted { if (it is Playback.Paused) playingFrom(it.at) else it }
 
     private fun updateWhenUnrestricted(change: (Playback) -> Playback) =
         playback.update { if (it.frame().restriction == DrivingRestriction.Unrestricted) change(it) else it }
