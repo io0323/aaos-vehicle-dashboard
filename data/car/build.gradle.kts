@@ -1,5 +1,6 @@
 plugins {
     id("dashboard.android-library")
+    id("dashboard.hilt")
 }
 
 android {

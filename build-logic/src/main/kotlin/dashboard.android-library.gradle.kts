@@ -1,6 +1,7 @@
 plugins {
     id("com.android.library")
     id("dashboard.kotlin-options")
+    id("dashboard.module-boundary")
     id("dashboard.quality")
 }
 
