@@ -7,8 +7,8 @@ android {
     namespace = "com.io.aaos.vehicle.dashboard"
     defaultConfig {
         applicationId = "com.io.aaos.vehicle.dashboard"
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
     flavorDimensions += "source"
     productFlavors {
