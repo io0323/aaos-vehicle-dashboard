@@ -1,5 +1,6 @@
 package com.io.aaos.vehicle.dashboard.data.fake
 
+import com.io.aaos.vehicle.dashboard.domain.repository.DemoController
 import com.io.aaos.vehicle.dashboard.domain.repository.DrivingRestrictionRepository
 import com.io.aaos.vehicle.dashboard.domain.repository.VehicleRepository
 import dagger.Binds
@@ -28,6 +29,9 @@ abstract class FakeDataModule {
     @Binds
     @Singleton
     internal abstract fun bindRestrictionRepository(repository: FakeRestrictionRepository): DrivingRestrictionRepository
+
+    @Binds
+    internal abstract fun bindDemoController(player: DemoPlayer): DemoController
 
     internal companion object {
         // 車速と走行制限が同じ位置を指すよう、全体で1つにする
