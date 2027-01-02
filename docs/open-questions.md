@@ -10,8 +10,8 @@
 
 | ID | 内容 | 時期 | 状態 | だめだったとき |
 | --- | --- | --- | --- | --- |
-| OQ-1 | 各プロパティをエミュレータで読めるか | P1 | 未確認 | 読めない項目は「未対応」と表示し、デモで動作を示す |
-| OQ-2 | `EV_CURRENT_BATTERY_CAPACITY` に値が入るか | P1 | 未確認 | `INFO_EV_BATTERY_CAPACITY` を使う |
+| OQ-1 | 各プロパティをエミュレータで読めるか | P1 | 決定 | 読めない項目は「未対応」と表示し、デモで動作を示す |
+| OQ-2 | `EV_CURRENT_BATTERY_CAPACITY` に値が入るか | P1 | 決定 | `INFO_EV_BATTERY_CAPACITY` を使う |
 | OQ-3 | CarServiceの異常終了時に切断の通知が届くか | P4 | 未確認 | 30秒ごとの読み直しの失敗を、切断として扱う |
 | OQ-4 | 値の変更をコマンドで自動化できるか | P4 | 未確認 | 確認手順書に沿って手で行う |
 | OQ-5 | 横画面1408×792で文字が収まるか | P3 | 決定 | — |
@@ -23,33 +23,40 @@
 
 ## プロパティの確認結果（P1で記入）
 
-**エミュレータ未確認。** 2027年1月1日の時点で、車載エミュレータとシステムイメージがなかった。[確認手順](verification/p1-property-probe.md)に沿って調べ、表を埋める。
+[確認手順](verification/p1-property-probe.md)に沿って、2027年1月2日に調べた。
 
-確認した環境：（イメージ名、API、ABI、確認日）
+確認した環境：`system-images;android-34-ext9;android-automotive;arm64-v8a`（Google APIs、リビジョン6）、API 34、arm64-v8a、`sdk_gcar_arm64`、ビルド `UAA1.250512.001.A1`
 
 | プロパティ | 対応 | 読み取り | 初期値 | 値の変更 | 備考 |
 | --- | --- | --- | --- | --- | --- |
-| `PERF_VEHICLE_SPEED` | | | | | |
-| `EV_BATTERY_LEVEL` | | | | | |
-| `EV_CURRENT_BATTERY_CAPACITY` | | | | | |
-| `INFO_EV_BATTERY_CAPACITY` | | | | | |
-| `RANGE_REMAINING` | | | | | |
-| `EV_BATTERY_INSTANTANEOUS_CHARGE_RATE` | | | | | |
-| `EV_CHARGE_PORT_CONNECTED` | | | | | |
-| `GEAR_SELECTION` | | | | | |
-| `PARKING_BRAKE_ON` | | | | | |
-| `ENV_OUTSIDE_TEMPERATURE` | | | | | |
-| `INFO_MAKE` | | | | | |
-| `INFO_MODEL` | | | | | |
-| `INFO_MODEL_YEAR` | | | | | |
+| `PERF_VEHICLE_SPEED` | あり | 可 | 0.0 | △ | 確認画面はOSに遮られて読めない。下の注を参照 |
+| `EV_BATTERY_LEVEL` | あり | 可 | 150000.0 | 可（30000.0） |  |
+| `EV_CURRENT_BATTERY_CAPACITY` | あり | 可 | 150000.0 | 可（140000.0） | 0ではない |
+| `INFO_EV_BATTERY_CAPACITY` | あり | 可 | 150000.0 | 可（145000.0） |  |
+| `RANGE_REMAINING` | あり | 可 | 50000.0 | 可（123000.0） |  |
+| `EV_BATTERY_INSTANTANEOUS_CHARGE_RATE` | あり | 可 | 0.0 | 可（5.0E7） |  |
+| `EV_CHARGE_PORT_CONNECTED` | あり | 可 | false | 可（true） |  |
+| `GEAR_SELECTION` | あり | 可 | 4（P） | △ | 確認画面はOSに遮られて読めない。下の注を参照 |
+| `PARKING_BRAKE_ON` | あり | 可 | true | 可（false） |  |
+| `ENV_OUTSIDE_TEMPERATURE` | あり | 可 | 25.0 | 可（18.5） |  |
+| `INFO_MAKE` | あり | 可 | Toy Vehicle | 可（Io） |  |
+| `INFO_MODEL` | あり | 可 | Speedy Model | 可（Test） |  |
+| `INFO_MODEL_YEAR` | あり | 可 | 2023 | 可（2027） |  |
+
+- 権限はすべて `granted` で調べた。
+- 値は「Car data」の画面ではなく、VHALのデバッグ用コマンド `--set` で変えた（OQ-4）。「Car data」の画面での変更は未確認。
+- 車速を0より大きくするか、ギアをP以外にすると、走行制限が始まり、OSが確認画面を遮る。変更した値がCarServiceに届き、走行状態が変わることまでは確かめた。
 
 ## 詳細
 
 ### OQ-1、OQ-2 プロパティの読み取り
 
-- 状態：未確認
-- 分かったこと：確認画面 `PropertyProbeActivity` は `car` のデバッグ版に入っている。車載エミュレータでは、まだ一度も動かしていない。
-- 次にすること：[確認手順](verification/p1-property-probe.md)を実行し、上の表とこの2件を更新する。
+- 状態：決定（2027年1月2日）
+- 分かったこと：API 34-ext9では、13項目すべてが対応ありで、`AVAILABLE` の値を読めた。`EV_CURRENT_BATTERY_CAPACITY` にも0でない値（150000Wh）が入っている。
+- 決定：
+  - OQ-1：エミュレータで「未対応」になる項目はない。未対応の表示は、自動テストとデモで確かめる。
+  - OQ-2：設計どおり `EV_CURRENT_BATTERY_CAPACITY` を優先する。取れないときと0のときは `INFO_EV_BATTERY_CAPACITY` を使う。
+- 確認画面が起動しなかった件：コミット済みのコードは、そのままビルドでき、起動した。手元の作業ツリーの `PropertyProbe.kt` に、`VehiclePropertyIds` の途中で改行した未コミットの変更があり、コンパイルできない状態だった。
 - 影響する設計書の章：詳細設計書の3章、11章
 
 ### OQ-5 横画面1408×792に文字が収まるか
