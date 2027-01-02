@@ -50,7 +50,7 @@ Android Automotive OS向けのEV車両情報ダッシュボード。Kotlin、Jet
 ./gradlew assembleCarDebug assembleDemoDebug   # ビルド
 ./gradlew check                                # 静的解析、単体テスト、INTERNETとandroid.carと依存の検査
 ./gradlew :domain:koverVerify                  # ドメイン層の行カバレッジ90%以上
-./gradlew verifyRoborazziDebug                 # 画面の画像比較。基準を撮り直すときは recordRoborazziDebug
+./gradlew verifyRoborazziDebug                 # 画面の画像比較。基準はCIの画像（OQ-10）。Macでは角丸の縁の差で失敗する
 ```
 
 タスク名が実際と違う場合は、この表を正しい名前に直す。
