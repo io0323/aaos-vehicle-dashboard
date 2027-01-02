@@ -3,6 +3,7 @@ package com.io.aaos.vehicle.dashboard.data.car
 import android.car.Car
 import android.content.Context
 import android.os.Handler
+import android.util.Log
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
@@ -29,6 +30,12 @@ internal class CarConnection @Inject constructor(
     }
 
     fun onLifecycleChanged(car: Car, ready: Boolean) {
-        _state.value = if (ready) Connected(car, generation.incrementAndGet()) else null
+        val connected = if (ready) Connected(car, generation.incrementAndGet()) else null
+        Log.i(TAG, if (connected == null) "disconnected" else "connected: generation=${connected.generation}")
+        _state.value = connected
+    }
+
+    private companion object {
+        const val TAG = "CarConnection"
     }
 }
