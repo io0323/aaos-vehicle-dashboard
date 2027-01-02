@@ -12,8 +12,8 @@ import com.io.aaos.vehicle.dashboard.domain.model.WattHours
 import com.io.aaos.vehicle.dashboard.domain.repository.SettingsRepository
 import com.io.aaos.vehicle.dashboard.domain.repository.VehicleRepository
 import com.io.aaos.vehicle.dashboard.domain.usecase.CalculateBatteryPercent
-import com.io.aaos.vehicle.dashboard.domain.usecase.GetVehicleInfo
 import com.io.aaos.vehicle.dashboard.domain.usecase.ObserveBatteryStatus
+import com.io.aaos.vehicle.dashboard.domain.usecase.ObserveVehicleInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -61,13 +61,14 @@ class DetailViewModelsTest {
 
     @Test
     fun `車両情報の画面は車両の情報と項目ごとの対応状況を示す`() = runTest {
-        val viewModel = VehicleInfoViewModel(GetVehicleInfo(vehicles), vehicles)
+        val viewModel = VehicleInfoViewModel(ObserveVehicleInfo(vehicles), vehicles)
         assertEquals(VehicleInfo.Unavailable, viewModel.uiState.value.info)
 
         observe(viewModel.uiState)
         vehicles.snapshot.value = VehicleSnapshot.Unavailable.copy(outsideTemperature = VehicleValue.Unsupported)
+        vehicles.vehicleInfo.value = connectedInfo
 
-        assertEquals(vehicles.info, viewModel.uiState.value.info)
+        assertEquals(connectedInfo, viewModel.uiState.value.info)
         assertEquals(VehicleValue.Unsupported, viewModel.uiState.value.snapshot.outsideTemperature)
     }
 
@@ -109,16 +110,18 @@ class DetailViewModelsTest {
     private class FakeVehicles : VehicleRepository {
         override val snapshot = MutableStateFlow(VehicleSnapshot.Unavailable)
 
-        val info =
+        override val vehicleInfo = MutableStateFlow(VehicleInfo.Unavailable)
+
+        override suspend fun refresh() = Unit
+    }
+
+    private companion object {
+        val connectedInfo =
             VehicleInfo(
                 make = VehicleValue.Available("Maker"),
                 model = VehicleValue.Available("Model"),
                 modelYear = VehicleValue.Available(2027)
             )
-
-        override suspend fun getVehicleInfo() = info
-
-        override suspend fun refresh() = Unit
     }
 
     private class FakeSettings : SettingsRepository {

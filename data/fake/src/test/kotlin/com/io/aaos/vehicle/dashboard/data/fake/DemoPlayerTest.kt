@@ -16,6 +16,7 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
@@ -188,9 +189,9 @@ class DemoPlayerTest {
     @Test
     fun `車両情報は切断中だけ取得不可になる`() = runTest {
         val repository = FakeVehicleRepository(DemoPlayer(testTimeSource))
-        assertNotEquals(VehicleInfo.Unavailable, repository.getVehicleInfo())
+        assertNotEquals(VehicleInfo.Unavailable, repository.vehicleInfo.first())
 
         advance(225.seconds)
-        assertEquals(VehicleInfo.Unavailable, repository.getVehicleInfo())
+        assertEquals(VehicleInfo.Unavailable, repository.vehicleInfo.first())
     }
 }

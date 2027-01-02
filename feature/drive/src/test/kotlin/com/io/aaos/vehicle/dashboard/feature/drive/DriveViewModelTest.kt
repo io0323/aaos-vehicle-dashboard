@@ -9,6 +9,7 @@ import com.io.aaos.vehicle.dashboard.domain.model.UnitSystem
 import com.io.aaos.vehicle.dashboard.domain.model.VehicleInfo
 import com.io.aaos.vehicle.dashboard.domain.model.VehicleSnapshot
 import com.io.aaos.vehicle.dashboard.domain.model.VehicleValue
+import com.io.aaos.vehicle.dashboard.domain.model.WattHours
 import com.io.aaos.vehicle.dashboard.domain.repository.DemoController
 import com.io.aaos.vehicle.dashboard.domain.repository.DrivingRestrictionRepository
 import com.io.aaos.vehicle.dashboard.domain.repository.SettingsRepository
@@ -39,6 +40,7 @@ class DriveViewModelTest {
     private val snapshot = MutableStateFlow(drivingSnapshot)
     private val restriction = MutableStateFlow(DrivingRestriction.Restricted)
     private val demo = FakeDemoController()
+    private val evaluateBatteryWarning = EvaluateBatteryWarning(CalculateBatteryPercent())
 
     @Before
     fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -80,6 +82,35 @@ class DriveViewModelTest {
 
         assertTrue(viewModel.uiState.value is DriveUiState.Restricted)
         assertEquals(VehicleValue.Unavailable, viewModel.uiState.value.primary.speed)
+    }
+
+    @Test
+    fun `T-03 20で警告した後、21のときに詳細画面から戻っても警告が続き22で消える`() = runTest {
+        val viewModel = viewModel()
+        snapshot.value = batterySnapshot(percent = 20)
+        val screen = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        assertTrue(viewModel.uiState.value.primary.batteryWarning)
+
+        screen.cancel()
+        testScheduler.runCurrent()
+        snapshot.value = batterySnapshot(percent = 21)
+        observe(viewModel)
+        assertEquals(VehicleValue.Available(21), viewModel.uiState.value.primary.batteryPercent)
+        assertTrue(viewModel.uiState.value.primary.batteryWarning)
+
+        snapshot.value = batterySnapshot(percent = 22)
+        assertFalse(viewModel.uiState.value.primary.batteryWarning)
+    }
+
+    @Test
+    fun `T-03 走行画面を作り直しても警告が続く`() = runTest {
+        snapshot.value = batterySnapshot(percent = 20)
+        observe(viewModel())
+        snapshot.value = batterySnapshot(percent = 21)
+
+        val recreated = viewModel().also { observe(it) }
+
+        assertTrue(recreated.uiState.value.primary.batteryWarning)
     }
 
     @Test
@@ -148,6 +179,11 @@ class DriveViewModelTest {
         assertEquals(emptyList<DetailDestination>(), opened)
     }
 
+    private fun batterySnapshot(percent: Int) = drivingSnapshot.copy(
+        batteryLevel = VehicleValue.Available(WattHours(percent * 600f)),
+        batteryCapacity = VehicleValue.Available(WattHours(60_000f))
+    )
+
     private fun TestScope.observe(viewModel: DriveViewModel) {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
     }
@@ -163,7 +199,7 @@ class DriveViewModelTest {
             object : VehicleRepository {
                 override val snapshot = this@DriveViewModelTest.snapshot
 
-                override suspend fun getVehicleInfo() = VehicleInfo.Unavailable
+                override val vehicleInfo = flowOf(VehicleInfo.Unavailable)
 
                 override suspend fun refresh() = Unit
             }
@@ -178,7 +214,7 @@ class DriveViewModelTest {
                 override val restriction = this@DriveViewModelTest.restriction
             }
         return DriveViewModel(
-            ObserveDriveStatus(vehicles, settings, EvaluateBatteryWarning(CalculateBatteryPercent())),
+            ObserveDriveStatus(vehicles, settings, evaluateBatteryWarning),
             restrictions,
             demoController
         )

@@ -15,6 +15,7 @@ import com.io.aaos.vehicle.dashboard.domain.repository.SettingsRepository
 import com.io.aaos.vehicle.dashboard.domain.repository.VehicleRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.update
 
 internal val parkedSnapshot =
@@ -32,10 +33,8 @@ internal val parkedSnapshot =
 
 internal class TestVehicleRepository(
     override val snapshot: Flow<VehicleSnapshot>,
-    private val info: VehicleInfo = VehicleInfo.Unavailable
+    override val vehicleInfo: Flow<VehicleInfo> = flowOf(VehicleInfo.Unavailable)
 ) : VehicleRepository {
-    override suspend fun getVehicleInfo(): VehicleInfo = info
-
     override suspend fun refresh() = Unit
 }
 

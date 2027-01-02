@@ -8,6 +8,8 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.android.components.ActivityComponent
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.Multibinds
+import javax.inject.Named
 
 @Module
 @InstallIn(ActivityComponent::class)
@@ -22,4 +24,12 @@ internal abstract class DemoModule {
     /** `car` には実装がないため、あるかどうかをデモの判定に使う。 */
     @BindsOptionalOf
     abstract fun demoController(): DemoController
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+internal abstract class StartupModule {
+    @Multibinds
+    @Named("startup")
+    abstract fun startupTasks(): Set<Runnable>
 }

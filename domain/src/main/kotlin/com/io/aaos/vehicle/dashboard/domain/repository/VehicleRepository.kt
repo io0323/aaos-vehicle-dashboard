@@ -7,7 +7,8 @@ import kotlinx.coroutines.flow.Flow
 interface VehicleRepository {
     val snapshot: Flow<VehicleSnapshot>
 
-    suspend fun getVehicleInfo(): VehicleInfo
+    /** 受け取り始めたときと、車両に接続し直すたびに読み直す。 */
+    val vehicleInfo: Flow<VehicleInfo>
 
     suspend fun refresh()
 }

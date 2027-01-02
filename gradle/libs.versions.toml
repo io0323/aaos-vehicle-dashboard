@@ -10,6 +10,7 @@ lifecycle = "2.11.1"
 coroutines = "1.11.0"
 javax-inject = "1"
 junit = "4.13.2"
+mockk = "1.14.13"
 robolectric = "4.19"
 roborazzi = "1.85.0"
 detekt = "1.23.8"
@@ -35,6 +36,7 @@ javax-inject = { module = "javax.inject:javax.inject", version.ref = "javax-inje
 junit = { module = "junit:junit", version.ref = "junit" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
 roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
