@@ -17,7 +17,5 @@ abstract class CarDataModule {
 
     @Binds
     @Singleton
-    internal abstract fun bindRestrictionRepository(
-        repository: StubRestrictionRepository,
-    ): DrivingRestrictionRepository
+    internal abstract fun bindRestrictionRepository(repository: StubRestrictionRepository): DrivingRestrictionRepository
 }
