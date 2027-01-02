@@ -13,15 +13,17 @@
 | `:app` | `app` | `DashboardApplication`、`TripRecordingController`、`AppDetailNavigator` |
 | `:feature:drive` | `feature.drive` | `DriveActivity`、`DriveViewModel`、`DriveScreen`、`DetailNavigator` |
 | `:feature:detail` | `feature.detail` | `DetailActivity`、`BatteryViewModel`、`VehicleInfoViewModel`、`TripsViewModel`、`SettingsViewModel` と各画面 |
-| `:core:ui` | `core.ui` | `DashboardTheme`、`MetricTile`、`VehicleValueText`、`WarningBar` |
-| `:domain` | `domain.model` | `VehicleValue`、`VehicleSnapshot`、`VehicleInfo`、`Trip`、`TripSample`、単位の型 |
-| `:domain` | `domain.repository` | `VehicleRepository`、`DrivingRestrictionRepository`、`TripRepository`、`SettingsRepository` |
-| `:domain` | `domain.usecase` | `ObserveDriveStatus`、`CalculateBatteryPercent`、`EvaluateBatteryWarning`、`RecordTrip`、`GetVehicleInfo` |
+| `:core:ui` | `core.ui` | `DashboardTheme`、`DashboardScreen`、`MetricTile`、`VehicleValueText`、`WarningBar`、`DemoBadge` |
+| `:domain` | `domain.model` | `VehicleValue`、`VehicleSnapshot`、`VehicleInfo`、`Trip`、`TripSample`、`BatteryStatus`、`DemoScene`、単位の型 |
+| `:domain` | `domain.repository` | `VehicleRepository`、`DrivingRestrictionRepository`、`TripRepository`、`SettingsRepository`、`DemoController` |
+| `:domain` | `domain.usecase` | `ObserveDriveStatus`、`ObserveBatteryStatus`、`CalculateBatteryPercent`、`EvaluateBatteryWarning`、`RecordTrip`、`GetVehicleInfo` |
 | `:data:car` | `data.car` | `CarConnection`、`PropertyGate`、`PropertySubscriber`、`PropertyMapper`、`CarVehicleRepository`、`CarRestrictionRepository` |
 | `:data:fake` | `data.fake` | `DemoScenario`、`DemoPlayer`、`FakeVehicleRepository`、`FakeRestrictionRepository` |
 | `:data:local` | `data.local` | `DashboardDatabase`、`TripDao`、`RoomTripRepository`、`DataStoreSettingsRepository` |
 
 `:data:*` の実装クラスは `internal` にし、外へはHiltのモジュールだけを公開する。
+
+`DemoController` は、デモの場面の選択と一時停止を受け付けるインターフェース。`demo` だけが `DemoPlayer` を実装として渡す。`:app` が `@BindsOptionalOf` で宣言し、画面は `Optional<DemoController>` で受け取る。
 
 ## 2. ドメイン層
 
@@ -245,6 +247,7 @@ sealed interface DriveUiState {
         val parkingBrakeOn: VehicleValue<Boolean>,
         val charging: VehicleValue<ChargingState>,
         val needsPermission: Boolean,
+        val isDemoPaused: Boolean,
     ) : DriveUiState
 }
 
@@ -260,10 +263,18 @@ data class PrimaryMetrics(
 
 sealed interface DriveEvent {
     data class OpenDetail(val destination: DetailDestination) : DriveEvent
+    data class SelectDemoScene(val scene: DemoScene) : DriveEvent
+    data object PauseDemo : DriveEvent
+    data object ResumeDemo : DriveEvent
 }
 
 enum class DetailDestination { Battery, VehicleInfo, Trips, Settings }
 ```
+
+- `isDemo` は、`DemoController` の実装があるかどうかで決める。実装のない `car` では `false` になる。
+- デモの操作は制限なしのときだけ画面に出す。`DemoController` も、制限中の操作を受け付けない。
+- 低残量の警告は走行画面だけに出す。詳細画面には出さない。
+- `Trips` はP6で足す。それまでは走行記録のメニューを出さない。
 
 ### 寸法
 
