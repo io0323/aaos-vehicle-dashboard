@@ -36,6 +36,7 @@ internal class ModernPropertySubscriber(private val fallback: PropertySubscriber
             unsubscribe = { manager.unsubscribePropertyEvents(propertyId, it) }
         ).catch { cause ->
             if (cause !is NoSuchMethodError) throw cause
+            logFailure("PropertySubscriber", "subscribePropertyEvents", cause)
             emitAll(fallback.events(manager, propertyId, rateHz))
         }
 }

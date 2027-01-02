@@ -16,8 +16,8 @@
 | `:core:ui` | `core.ui` | `DashboardTheme`、`DashboardScreen`、`MetricTile`、`VehicleValueText`、`WarningBar`、`DemoBadge` |
 | `:domain` | `domain.model` | `VehicleValue`、`VehicleSnapshot`、`VehicleInfo`、`Trip`、`TripSample`、`BatteryStatus`、`DemoScene`、単位の型 |
 | `:domain` | `domain.repository` | `VehicleRepository`、`DrivingRestrictionRepository`、`TripRepository`、`SettingsRepository`、`DemoController` |
-| `:domain` | `domain.usecase` | `ObserveDriveStatus`、`ObserveBatteryStatus`、`CalculateBatteryPercent`、`EvaluateBatteryWarning`、`RecordTrip`、`GetVehicleInfo` |
-| `:data:car` | `data.car` | `CarConnection`、`PropertyGate`、`PropertySubscriber`、`PropertyMapper`、`CarVehicleRepository`、`CarRestrictionRepository` |
+| `:domain` | `domain.usecase` | `ObserveDriveStatus`、`ObserveBatteryStatus`、`CalculateBatteryPercent`、`EvaluateBatteryWarning`、`RecordTrip`、`ObserveVehicleInfo` |
+| `:data:car` | `data.car` | `CarConnection`、`PropertyGate`、`PropertySubscriber`、`PropertyMapper`、`PropertyReader`、`CarVehicleRepository`、`CarRestrictionRepository` |
 | `:data:fake` | `data.fake` | `DemoScenario`、`DemoPlayer`、`FakeVehicleRepository`、`FakeRestrictionRepository` |
 | `:data:local` | `data.local` | `DashboardDatabase`、`TripDao`、`RoomTripRepository`、`DataStoreSettingsRepository` |
 
@@ -66,6 +66,7 @@ fun chargingState(connected: Boolean, rate: Milliwatts?): ChargingState = when {
 | 2つの値の組み合わせ | 両方とも `Available` のときだけ計算する。失敗の優先順は `PermissionDenied`、`Unsupported`、`Unavailable` |
 | 残量の警告 | 画面に出す整数と同じ値で判定する。「20%」の表示と警告を必ず一致させる |
 | 残量が取れない | 警告を消し、「—」を出す |
+| 画面を閉じて戻る | 警告の状態を保つ。受け取り始めに値が届く前の `Unavailable` は、残量が取れなくなったと数えない |
 | 充電 | ケーブルが接続中で、電力が正のときだけ「充電中」とする。走行中の回生は充電と表示しない |
 | 航続可能距離 | kmまたはmileに変換し、端数を切り捨てる |
 | 外気温 | 四捨五入した整数で示す |
@@ -157,8 +158,8 @@ internal class LegacyPropertySubscriber : PropertySubscriber {
 | `GEAR_SELECTION` | Int | 変化時 | P・R・N・D。それ以外は `Other` とし「—」を出す |
 | `PARKING_BRAKE_ON` | Boolean | 変化時 | そのまま |
 | `ENV_OUTSIDE_TEMPERATURE` | Float（℃） | 1Hz | そのまま |
-| `INFO_MAKE`、`INFO_MODEL` | String | 画面を開いたとき | 空文字は `Unavailable` |
-| `INFO_MODEL_YEAR` | Int | 画面を開いたとき | 0以下は `Unavailable` |
+| `INFO_MAKE`、`INFO_MODEL` | String | 画面を開いたとき、接続と再接続のたび | 空文字は `Unavailable` |
+| `INFO_MODEL_YEAR` | Int | 画面を開いたとき、接続と再接続のたび | 0以下は `Unavailable` |
 
 型と単位は[VehiclePropertyIds](https://developer.android.com/reference/android/car/VehiclePropertyIds)による。容量は、劣化や温度を反映する `EV_CURRENT_BATTERY_CAPACITY` を優先する。
 
@@ -166,7 +167,7 @@ internal class LegacyPropertySubscriber : PropertySubscriber {
 
 - 項目ごとの流れは `Unavailable` から始め、`distinctUntilChanged` を通して `VehicleSnapshot` にまとめる。
 - 共有は `SharingStarted.WhileSubscribed(5_000, replayExpirationMillis = 0)` とする。停止後に古い値を残さない。
-- 読み直しは、表示中の30秒ごとと `refresh()` の呼び出し時に行う。取得時刻が直前の通知より古い結果は捨てる。
+- 読み直しは、画面が受け取り始めたとき、表示中の30秒ごと、`refresh()` の呼び出し時に行う。取得時刻が直前の通知より古い結果は捨てる。
 - 読み直しの例外と、`STATUS_AVAILABLE` 以外の状態は `Unavailable` にする。
 - `CarRestrictionRepository` は、アプリの起動中ずっと購読する（`SharingStarted.Eagerly`）。画面に戻るたびに初期値の「制限中」へ戻り、詳細画面が閉じるのを防ぐ。
 
@@ -334,6 +335,8 @@ enum class DetailDestination { Battery, VehicleInfo, Trips, Settings }
 3. `RequestPermission` で、選んだ権限だけを求める。
 4. 許可されたら `VehicleRepository.refresh()` を呼ぶ。
 5. 拒否され、`shouldShowRequestPermissionRationale` も `false` なら、OSの設定を開くボタンに替える。
+
+設定画面の許可ボタンは `car` だけに出す。デモの権限はシナリオの中だけにあり、利用者が変えられない。
 
 起動のたびに権限の状態を調べ直す。OSの設定で変更された場合も、次に表示したときに反映する。
 

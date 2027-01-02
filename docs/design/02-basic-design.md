@@ -67,7 +67,7 @@ enum class DrivingRestriction { Restricted, Unrestricted }
 
 interface VehicleRepository {
     val snapshot: Flow<VehicleSnapshot>
-    suspend fun getVehicleInfo(): VehicleInfo
+    val vehicleInfo: Flow<VehicleInfo>
     suspend fun refresh()
 }
 
@@ -98,7 +98,7 @@ interface SettingsRepository {
 | `CalculateBatteryPercent` | 残量を%にする | 残量 ÷ 容量（現在の実容量を優先し、なければ新車時の容量）。端数を切り捨てて0〜100に収め、容量が0以下なら `Unavailable` |
 | `EvaluateBatteryWarning` | 低残量を判定する | 20%以下で警告し、22%以上で解除する。その間は前の状態を保つ |
 | `RecordTrip` | 走行を記録する | 7章の規則に従う |
-| `GetVehicleInfo` | 車両情報を読む | 項目ごとに4状態で返す |
+| `ObserveVehicleInfo` | 車両情報を読む | 接続と再接続のたびに読み直し、項目ごとに4状態で返す |
 
 最初の値が届くまでは `Unavailable` とし、画面には「—」を出す。
 
@@ -252,7 +252,7 @@ stateDiagram-v2
 | 要件 | 対応する設計 | フェーズ |
 | --- | --- | --- |
 | FR-01〜FR-05 | 3章のUseCase、4章の購読、5章の走行画面 | P2〜P4 |
-| FR-06 | `GetVehicleInfo`、車両情報の画面 | P3、P4 |
+| FR-06 | `ObserveVehicleInfo`、車両情報の画面 | P3、P4 |
 | FR-07 | BD-01、BD-02、5章の状態遷移 | P5 |
 | FR-08、FR-09 | 4状態の型、`PropertyGate`、6章 | P2〜P4 |
 | FR-10 | `EvaluateBatteryWarning` | P2、P3 |
