@@ -38,9 +38,36 @@ class EvaluateBatteryWarningTest {
     }
 
     @Test
-    fun `T-03 収集ごとに状態を分ける`() = runTest {
-        evaluate(listOf(withPercent(20)).asFlow()).toList()
+    fun `T-03 受け取り直しても前の状態を引き継ぎ22で解除する`() = runTest {
+        assertEquals(listOf(true), warningsOf(withPercent(20)))
 
-        assertEquals(listOf(false), evaluate(listOf(withPercent(21)).asFlow()).map { it.warning }.toList())
+        assertEquals(listOf(true), warningsOf(withPercent(21)))
+        assertEquals(listOf(false), warningsOf(withPercent(22)))
+        assertEquals(listOf(false), warningsOf(withPercent(21)))
     }
+
+    @Test
+    fun `T-03 受け取り直した直後の値が届く前の状態では警告を忘れない`() = runTest {
+        warningsOf(withPercent(20))
+
+        assertEquals(listOf(false, true), warningsOf(VehicleSnapshot.Unavailable, withPercent(21)))
+    }
+
+    @Test
+    fun `T-03 値が届いた後に残量が取れなくなったら、受け取り直しても21では警告しない`() = runTest {
+        warningsOf(withPercent(20), VehicleSnapshot.Unavailable)
+
+        assertEquals(listOf(false), warningsOf(withPercent(21)))
+    }
+
+    @Test
+    fun `T-03 権限なしは届く前の状態と区別して警告を消す`() = runTest {
+        warningsOf(withPercent(20))
+        warningsOf(parkedSnapshot.copy(batteryLevel = VehicleValue.PermissionDenied))
+
+        assertEquals(listOf(false), warningsOf(withPercent(21)))
+    }
+
+    private suspend fun warningsOf(vararg snapshots: VehicleSnapshot): List<Boolean> =
+        evaluate(snapshots.asList().asFlow()).map { it.warning }.toList()
 }
