@@ -48,7 +48,7 @@ Android Automotive OS向けのEV車両情報ダッシュボード。Kotlin、Jet
 
 ```bash
 ./gradlew assembleCarDebug assembleDemoDebug   # ビルド
-./gradlew check                                # 静的解析、単体テスト、INTERNETとandroid.carの検査
+./gradlew check                                # 静的解析、単体テスト、INTERNETとandroid.carと依存の検査
 ./gradlew :domain:koverVerify                  # ドメイン層の行カバレッジ90%以上
 ./gradlew verifyRoborazziDemoDebug             # 画面の画像比較（P3以降）
 ```
