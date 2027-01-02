@@ -8,19 +8,19 @@ import com.io.aaos.vehicle.dashboard.domain.model.UnitSystem
 
 @Composable
 internal fun SettingsScreen(state: SettingsUiState, frame: DetailFrame) {
-    DetailLayout(stringResource(R.string.settings_title), frame) {
+    DetailLayout(stringResource(R.string.detail_settings_title), frame) {
         TextRow(
-            R.string.settings_unit,
+            R.string.detail_settings_unit,
             stringResource(
                 when (state.unit) {
-                    UnitSystem.Metric -> R.string.settings_unit_metric
-                    UnitSystem.Imperial -> R.string.settings_unit_imperial
+                    UnitSystem.Metric -> R.string.detail_settings_unit_metric
+                    UnitSystem.Imperial -> R.string.detail_settings_unit_imperial
                 }
             )
         )
-        TextRow(R.string.settings_permission_speed, permissionText(state.speedPermission))
-        TextRow(R.string.settings_permission_battery, permissionText(state.batteryPermission))
-        TextRow(R.string.settings_version, state.appVersion)
+        TextRow(R.string.detail_settings_permission_speed, permissionText(state.speedPermission))
+        TextRow(R.string.detail_settings_permission_battery, permissionText(state.batteryPermission))
+        TextRow(R.string.detail_settings_version, state.appVersion)
     }
 }
 
@@ -30,8 +30,8 @@ private fun TextRow(@StringRes label: Int, text: String) = DetailRow(stringResou
 @Composable
 private fun permissionText(state: PermissionState): String = stringResource(
     when (state) {
-        PermissionState.Granted -> R.string.permission_granted
-        PermissionState.Denied -> R.string.permission_denied
-        PermissionState.Unknown -> R.string.permission_unknown
+        PermissionState.Granted -> R.string.detail_permission_granted
+        PermissionState.Denied -> R.string.detail_permission_denied
+        PermissionState.Unknown -> R.string.detail_permission_unknown
     }
 )

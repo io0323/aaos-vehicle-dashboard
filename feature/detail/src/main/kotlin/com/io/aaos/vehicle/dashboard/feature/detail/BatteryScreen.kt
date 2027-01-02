@@ -18,7 +18,7 @@ import com.io.aaos.vehicle.dashboard.domain.model.VehicleValue
 
 @Composable
 internal fun BatteryScreen(state: BatteryUiState, frame: DetailFrame) {
-    DetailLayout(stringResource(R.string.battery_title), frame) { layout ->
+    DetailLayout(stringResource(R.string.detail_battery_title), frame) { layout ->
         when (layout) {
             ScreenLayout.Landscape ->
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -43,12 +43,12 @@ private fun EnergyRows(status: BatteryStatus) {
         }
     )
     DetailRow(
-        stringResource(R.string.battery_energy),
-        status.energyKilowattHours.toDecimalValue(R.string.unit_kilowatt_hours)
+        stringResource(R.string.detail_battery_energy),
+        status.energyKilowattHours.toDecimalValue(R.string.detail_unit_kilowatt_hours)
     )
     DetailRow(
-        stringResource(R.string.battery_capacity),
-        status.capacityKilowattHours.toDecimalValue(R.string.unit_kilowatt_hours)
+        stringResource(R.string.detail_battery_capacity),
+        status.capacityKilowattHours.toDecimalValue(R.string.detail_unit_kilowatt_hours)
     )
     DetailRow(
         stringResource(CoreR.string.item_range),
@@ -78,12 +78,12 @@ private fun ChargingRows(status: BatteryStatus) {
         }
     )
     DetailRow(
-        stringResource(R.string.charging_power),
-        status.chargingKilowatts.toDecimalValue(R.string.unit_kilowatts)
+        stringResource(R.string.detail_charging_power),
+        status.chargingKilowatts.toDecimalValue(R.string.detail_unit_kilowatts)
     )
 }
 
 @Composable
 private fun VehicleValue<Double>.toDecimalValue(@StringRes unit: Int): MetricValue = toMetricValue {
-    MetricValue.Present(stringResource(R.string.number_one_decimal, it), stringResource(unit))
+    MetricValue.Present(stringResource(R.string.detail_number_one_decimal, it), stringResource(unit))
 }

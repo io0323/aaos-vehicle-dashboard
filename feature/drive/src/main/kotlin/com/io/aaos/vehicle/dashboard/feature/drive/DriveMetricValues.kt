@@ -26,10 +26,10 @@ internal fun speedUnit(unit: UnitSystem): String = stringResource(
 @Composable
 internal fun gearValue(gear: VehicleValue<Gear>): MetricValue = gear.toMetricValue {
     when (it) {
-        Gear.Park -> MetricValue.Present(stringResource(R.string.gear_park))
-        Gear.Reverse -> MetricValue.Present(stringResource(R.string.gear_reverse))
-        Gear.Neutral -> MetricValue.Present(stringResource(R.string.gear_neutral))
-        Gear.Drive -> MetricValue.Present(stringResource(R.string.gear_drive))
+        Gear.Park -> MetricValue.Present(stringResource(R.string.drive_gear_park))
+        Gear.Reverse -> MetricValue.Present(stringResource(R.string.drive_gear_reverse))
+        Gear.Neutral -> MetricValue.Present(stringResource(R.string.drive_gear_neutral))
+        Gear.Drive -> MetricValue.Present(stringResource(R.string.drive_gear_drive))
         Gear.Other -> MissingValue.NoValue
     }
 }
@@ -51,12 +51,12 @@ internal fun rangeValue(range: VehicleValue<Int>, unit: UnitSystem): MetricValue
 
 @Composable
 internal fun temperatureValue(temperature: VehicleValue<Int>): MetricValue = temperature.toMetricValue {
-    MetricValue.Present(it.toString(), stringResource(R.string.unit_celsius))
+    MetricValue.Present(it.toString(), stringResource(R.string.drive_unit_celsius))
 }
 
 @Composable
 internal fun parkingBrakeValue(isOn: VehicleValue<Boolean>): MetricValue = isOn.toMetricValue {
-    MetricValue.Present(stringResource(if (it) R.string.parking_brake_on else R.string.parking_brake_off))
+    MetricValue.Present(stringResource(if (it) R.string.drive_parking_brake_on else R.string.drive_parking_brake_off))
 }
 
 @Composable
@@ -65,7 +65,7 @@ internal fun chargingValue(charging: VehicleValue<ChargingState>): MetricValue =
         when (it) {
             ChargingState.Disconnected -> stringResource(CoreR.string.charging_disconnected)
             ChargingState.Connected -> stringResource(CoreR.string.charging_connected)
-            is ChargingState.Charging -> stringResource(R.string.charging_power, it.kilowatts)
+            is ChargingState.Charging -> stringResource(R.string.drive_charging_power, it.kilowatts)
         }
     )
 }

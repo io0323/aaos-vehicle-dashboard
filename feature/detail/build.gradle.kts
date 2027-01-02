@@ -7,6 +7,8 @@ plugins {
 
 android {
     namespace = "com.io.aaos.vehicle.dashboard.feature.detail"
+    // 名前が重なると、アプリにまとめるときに片方の文言で上書きされる
+    resourcePrefix = "detail_"
 }
 
 dependencies {

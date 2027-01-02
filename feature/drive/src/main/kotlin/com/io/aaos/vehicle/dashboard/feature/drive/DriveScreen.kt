@@ -82,9 +82,9 @@ private fun Header(state: DriveUiState) {
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
         if (state.primary.isDemo) DemoBadge()
-        if (state.primary.batteryWarning) WarningBar(stringResource(R.string.battery_warning))
+        if (state.primary.batteryWarning) WarningBar(stringResource(R.string.drive_battery_warning))
         if (state is DriveUiState.Unrestricted && state.needsPermission) {
-            Text(text = stringResource(R.string.permission_guide), style = MaterialTheme.typography.titleLarge)
+            Text(text = stringResource(R.string.drive_permission_guide), style = MaterialTheme.typography.titleLarge)
         }
     }
 }

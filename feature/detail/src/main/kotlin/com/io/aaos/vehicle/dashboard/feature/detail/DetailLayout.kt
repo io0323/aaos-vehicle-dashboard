@@ -43,8 +43,8 @@ internal fun DetailLayout(title: String, frame: DetailFrame, content: @Composabl
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = frame.onBack, modifier = Modifier.size(MinTouchTarget)) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_arrow_back),
-                        contentDescription = stringResource(R.string.back)
+                        painter = painterResource(R.drawable.detail_ic_arrow_back),
+                        contentDescription = stringResource(R.string.detail_back)
                     )
                 }
                 Text(

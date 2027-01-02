@@ -75,9 +75,9 @@ private class Action(val label: String, val event: DriveEvent)
 private fun menuActions(): List<Action> = DetailDestination.entries.map {
     val label =
         when (it) {
-            DetailDestination.Battery -> R.string.menu_battery
-            DetailDestination.VehicleInfo -> R.string.menu_vehicle_info
-            DetailDestination.Settings -> R.string.menu_settings
+            DetailDestination.Battery -> R.string.drive_menu_battery
+            DetailDestination.VehicleInfo -> R.string.drive_menu_vehicle_info
+            DetailDestination.Settings -> R.string.drive_menu_settings
         }
     Action(stringResource(label), DriveEvent.OpenDetail(it))
 }
@@ -88,18 +88,18 @@ private fun demoActions(isPaused: Boolean): List<Action> {
         DemoScene.entries.map {
             val label =
                 when (it) {
-                    DemoScene.Launch -> R.string.demo_scene_launch
-                    DemoScene.Cruise -> R.string.demo_scene_cruise
-                    DemoScene.Charge -> R.string.demo_scene_charge
-                    DemoScene.Fault -> R.string.demo_scene_fault
+                    DemoScene.Launch -> R.string.drive_demo_scene_launch
+                    DemoScene.Cruise -> R.string.drive_demo_scene_cruise
+                    DemoScene.Charge -> R.string.drive_demo_scene_charge
+                    DemoScene.Fault -> R.string.drive_demo_scene_fault
                 }
             Action(stringResource(label), DriveEvent.SelectDemoScene(it))
         }
     val playback =
         if (isPaused) {
-            Action(stringResource(R.string.demo_resume), DriveEvent.ResumeDemo)
+            Action(stringResource(R.string.drive_demo_resume), DriveEvent.ResumeDemo)
         } else {
-            Action(stringResource(R.string.demo_pause), DriveEvent.PauseDemo)
+            Action(stringResource(R.string.drive_demo_pause), DriveEvent.PauseDemo)
         }
     return scenes + playback
 }
