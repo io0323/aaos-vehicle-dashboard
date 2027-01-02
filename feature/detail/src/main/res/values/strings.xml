@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+    <string name="battery_title">Battery</string>
+    <string name="battery_energy">Energy left</string>
+    <string name="battery_capacity">Capacity</string>
+    <string name="charging_power">Charging power</string>
+    <string name="number_one_decimal" translatable="false">%1$.1f</string>
+    <string name="unit_kilowatt_hours" translatable="false">kWh</string>
+    <string name="unit_kilowatts" translatable="false">kW</string>
+    <string name="vehicle_info_title">Vehicle info</string>
+    <string name="vehicle_make">Make</string>
+    <string name="vehicle_model">Model</string>
+    <string name="vehicle_model_year">Model year</string>
+    <string name="support_heading">Data availability</string>
+    <string name="support_available">Available</string>
+    <string name="item_charge_port">Charging cable</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_unit">Units</string>
+    <string name="settings_unit_metric" translatable="false">km/h・km</string>
+    <string name="settings_unit_imperial" translatable="false">mph・mi</string>
+    <string name="settings_permission_speed">Speed permission</string>
+    <string name="settings_permission_battery">Battery permission</string>
+    <string name="permission_granted">Allowed</string>
+    <string name="permission_denied">Not allowed</string>
+    <string name="permission_unknown">Unknown</string>
+    <string name="settings_version">App version</string>
+</resources>

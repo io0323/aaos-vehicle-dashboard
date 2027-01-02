@@ -42,7 +42,8 @@ fun MetricRow(
     value: MetricValue,
     showReason: Boolean,
     valueStyle: TextStyle,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    textStyle: TextStyle = MaterialTheme.typography.titleLarge
 ) {
     val description = metricDescription(label, value, showReason)
     FlowRow(
@@ -50,8 +51,8 @@ fun MetricRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
-        MetricLabel(label, Modifier.padding(end = 16.dp))
-        VehicleValueText(value, showReason, valueStyle)
+        MetricLabel(label, Modifier.padding(end = 16.dp), textStyle)
+        VehicleValueText(value, showReason, valueStyle, textStyle = textStyle)
     }
 }
 
@@ -73,11 +74,15 @@ fun MetricColumn(
 }
 
 @Composable
-private fun MetricLabel(text: String, modifier: Modifier = Modifier) {
+private fun MetricLabel(
+    text: String,
+    modifier: Modifier = Modifier,
+    style: TextStyle = MaterialTheme.typography.titleLarge
+) {
     Text(
         text = text,
         modifier = modifier,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        style = MaterialTheme.typography.titleLarge
+        style = style
     )
 }

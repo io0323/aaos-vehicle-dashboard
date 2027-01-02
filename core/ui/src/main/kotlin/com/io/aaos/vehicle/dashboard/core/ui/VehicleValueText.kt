@@ -21,6 +21,8 @@ val UnitSpacing = 12.dp
  * 値、または値がない理由を示す。
  *
  * @param showReason 制限中は `false` にし、理由を問わず「—」だけを出す
+ * @param style 数字の文字
+ * @param textStyle 単位と、値がない理由の文字
  * @param reservedDigits 桁が増えても位置が動かないよう、先に空けておく桁数
  */
 @Composable
@@ -29,14 +31,15 @@ fun VehicleValueText(
     showReason: Boolean,
     style: TextStyle,
     modifier: Modifier = Modifier,
-    reservedDigits: Int = 0
+    reservedDigits: Int = 0,
+    textStyle: TextStyle = MaterialTheme.typography.titleLarge
 ) {
     if (value is MissingValue && showReason && value != MissingValue.NoValue) {
         Text(
             text = stringResource(value.reason),
             modifier = modifier,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.titleLarge
+            style = textStyle
         )
         return
     }
@@ -54,7 +57,7 @@ fun VehicleValueText(
                 text = it,
                 modifier = Modifier.alignByBaseline(),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.titleLarge
+                style = textStyle
             )
         }
     }
