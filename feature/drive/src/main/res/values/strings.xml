@@ -1,4 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="drive_title">Vehicle Dashboard</string>
+    <string name="battery_warning">Battery low</string>
+    <string name="permission_guide">Allow access to show speed and battery</string>
+    <string name="gear_park" translatable="false">P</string>
+    <string name="gear_reverse" translatable="false">R</string>
+    <string name="gear_neutral" translatable="false">N</string>
+    <string name="gear_drive" translatable="false">D</string>
+    <string name="unit_celsius" translatable="false">°C</string>
+    <string name="parking_brake_on">On</string>
+    <string name="parking_brake_off">Off</string>
+    <string name="charging_power">Charging %1$.1f kW</string>
+    <string name="menu_battery">Battery</string>
+    <string name="menu_vehicle_info">Vehicle info</string>
+    <string name="menu_settings">Settings</string>
+    <string name="demo_scene_launch">Launch</string>
+    <string name="demo_scene_cruise">Cruise</string>
+    <string name="demo_scene_charge">Charge</string>
+    <string name="demo_scene_fault">Fault</string>
+    <string name="demo_pause">Pause</string>
+    <string name="demo_resume">Resume</string>
 </resources>

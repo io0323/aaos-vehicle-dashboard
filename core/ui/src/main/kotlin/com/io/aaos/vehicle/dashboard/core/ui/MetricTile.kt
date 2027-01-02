@@ -2,7 +2,7 @@ package com.io.aaos.vehicle.dashboard.core.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -35,7 +35,7 @@ fun MetricTile(
     }
 }
 
-/** 左に項目名、右に値を置く行。 */
+/** 左に項目名、右に値を置く行。入りきらなければ、値を次の行に送る。 */
 @Composable
 fun MetricRow(
     label: String,
@@ -45,12 +45,12 @@ fun MetricRow(
     modifier: Modifier = Modifier
 ) {
     val description = metricDescription(label, value, showReason)
-    Row(
+    FlowRow(
         modifier = modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = description },
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalAlignment = Alignment.CenterVertically
+        horizontalArrangement = Arrangement.SpaceBetween,
+        itemVerticalAlignment = Alignment.CenterVertically
     ) {
-        MetricLabel(label, Modifier.weight(1f))
+        MetricLabel(label, Modifier.padding(end = 16.dp))
         VehicleValueText(value, showReason, valueStyle)
     }
 }
